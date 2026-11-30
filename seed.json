@@ -18,22 +18,26 @@
           "label": "Perfil Individual",
           "precio": 5.4,
           "oferta": 3.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Perfil Extra (a tu correo personal)",
           "precio": 7,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa Estándar (3 perfiles)",
           "precio": 11.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa Premium (5 perfiles)",
           "precio": 16,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -45,17 +49,20 @@
         {
           "label": "Perfil Estándar (2 ESPN)",
           "precio": 2.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Perfil Premium Hulu (3 ESPN)",
           "precio": 3.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Perfil Premium Premium (7 ESPN)",
           "precio": 5.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -67,12 +74,14 @@
         {
           "label": "Perfil Estándar",
           "precio": 1.8,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Perfil Platino (2 dispositivos)",
           "precio": 3,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -84,7 +93,8 @@
         {
           "label": "Perfil Individual",
           "precio": 3,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -96,7 +106,8 @@
         {
           "label": "Perfil Individual",
           "precio": 2.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -108,7 +119,8 @@
         {
           "label": "Dispositivo",
           "precio": 4,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -120,7 +132,8 @@
         {
           "label": "Individual mensual",
           "precio": 6,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -132,12 +145,14 @@
         {
           "label": "Perfil",
           "precio": 4.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa (3 dispositivos)",
           "precio": 12,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -149,12 +164,14 @@
         {
           "label": "Dispositivo",
           "precio": 4.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa (3 dispositivos)",
           "precio": 11,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -166,7 +183,8 @@
         {
           "label": "Dispositivo",
           "precio": 4,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -186,7 +204,8 @@
           "oferta": {
             "12": 1.5
           },
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -198,12 +217,14 @@
         {
           "label": "Individual invitada a plan familiar",
           "precio": 4.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Individual Total (factura independiente)",
           "precio": 6,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -215,7 +236,8 @@
         {
           "label": "Individual",
           "precio": 5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -227,7 +249,8 @@
         {
           "label": "Individual",
           "precio": 5.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -239,12 +262,14 @@
         {
           "label": "Dispositivo",
           "precio": 7.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa (2 dispositivos)",
           "precio": 15,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -258,7 +283,8 @@
           "meses": {
             "12": 20
           },
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -270,12 +296,14 @@
         {
           "label": "Usuario compartido",
           "precio": 10.5,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         },
         {
           "label": "Cuenta completa Individual",
           "precio": 28,
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     },
@@ -291,7 +319,8 @@
             "3": 7,
             "12": 14
           },
-          "agotado": false
+          "agotado": false,
+          "stock": "full"
         }
       ]
     }

@@ -82,12 +82,12 @@ const THEME_OG={fondo:'#080808',superficie:'#151518',panel:'#29292D',texto:'#E5E
 let OPEN=new Set();
 const IB=(a,x,d="",k="")=>`<button class="ib ${k}" data-a="${a}" ${d}>${x}</button>`;
 const findP=(sn,l)=>S.serv.find(s=>s.n===sn)?.planes.find(p=>p.label===l);
-const avl=(p,m)=>!p.agotado&&(p.meses?p.meses[m]>0:true),prc=(p,m)=>p.meses?p.meses[m]:p.precio*m*(1-(S.desc[m]||0));
+const stockKey=p=>p?.stock||(p?.agotado?"soldout":"full"),avl=(p,m)=>stockKey(p)!=="soldout"&&(p.meses?p.meses[m]>0:true),prc=(p,m)=>p.meses?p.meses[m]:p.precio*m*(1-(S.desc[m]||0));
 const fix=(it,m)=>{const s=S.serv.find(x=>x.n===it.s)||S.serv[0],p=s.planes.find(x=>x.label===it.l)||s.planes[0];it.s=s.n;it.l=p.label;if(m){if(p.meses){if(!(it.m in p.meses))it.m=+Object.keys(p.meses)[0]}else delete it.m}return it};
 const svO=v=>S.serv.map(s=>`<option ${s.n===v?"selected":""}>${E(s.n)}</option>`).join("");
 const plO=(sn,v)=>(S.serv.find(s=>s.n===sn)?.planes||[]).map(p=>`<option ${p.label===v?"selected":""}>${E(p.label)}</option>`).join("");
 function vServ(){const o=S.cats.map(c=>`<option>${E(c)}</option>`).join("");
-return`<div class="card"><h2>Categorías</h2><label>Una por línea (la sección “Juegos y Recargas” es fija)</label><textarea data-cats>${E(S.cats.join("\n"))}</textarea></div>
+return`<div class="card"><h2>Categorías</h2><label>Una por línea. “Juegos y Recargas” siempre estará disponible para tus productos de gaming.</label><textarea data-cats>${E(S.cats.join("\n"))}</textarea></div>
 <div class="card"><h2>Descuento por cantidad de meses (%)</h2><div class="g4">${[3,6,12].map(m=>`<div><label>${MT[m]}</label><input type="number" min="0" max="90" data-p="desc.${m}" data-n="1" data-pct="1" value="${Math.round((S.desc[m]||0)*100)}"></div>`).join("")}</div>
 <p class="note">Aplica a los planes con precio mensual. Los planes “por duración” usan sus propios precios.</p></div>
 ${S.serv.map((s,i)=>{const op=OPEN.has(i),ps=s.planes.map(p=>p.meses?Math.min(...Object.values(p.meses).filter(x=>x>0)):p.precio).filter(x=>x>0&&isFinite(x)),lo=ps.length?Math.min(...ps):0,cs=S.cats.includes(s.cat)?o:`<option>${E(s.cat)}</option>`+o;
@@ -99,7 +99,7 @@ ${s.planes.map((p,j)=>vPlan(i,j,p)).join("")}<button class="btn" style="margin-t
 
 function vPlan(i,j,p){const b=`serv.${i}.planes.${j}`,d=!!p.meses;
 return`<div class="pl"><div class="r"><div style="flex:2">${I(`${b}.label`,p.label,{ph:"Nombre del plan"})}</div><div class="seg"><button class="${d?"":"on"}" data-a="modo" data-md="0" data-i="${i}" data-j="${j}">Por mes</button><button class="${d?"on":""}" data-a="modo" data-md="1" data-i="${i}" data-j="${j}">Por duración</button></div>${IB("delP","✕",`data-i="${i}" data-j="${j}"`,"dg")}</div>
-${d?`<div class="g4">${MS.map(m=>`<div><label>${MT[m]} $</label>${I(`${b}.meses.${m}`,p.meses[m]??"",{n:1})}</div>`).join("")}</div>`:`<label>Precio por mes (USD)</label>${I(`${b}.precio`,p.precio??"",{n:1})}`}<label>Características / beneficios (opcional, separados por coma)</label><textarea data-p="${b}.beneficios" placeholder="Ej.: 4K, 2 dispositivos, sin anuncios">${E(p.beneficios||"")}</textarea><label class="stock"><input type="checkbox" data-p="${b}.agotado" ${p.agotado?"checked":""}> Marcar este plan como AGOTADO</label></div>`}
+${d?`<div class="g4">${MS.map(m=>`<div><label>${MT[m]} $</label>${I(`${b}.meses.${m}`,p.meses[m]??"",{n:1})}</div>`).join("")}</div>`:`<label>Precio por mes (USD)</label>${I(`${b}.precio`,p.precio??"",{n:1})}`}<label>Tiempo / modalidad de entrega</label><select data-p="${b}.entrega"><option value="" ${!p.entrega?"selected":""}>Sin especificar</option><option value="Entrega inmediata" ${p.entrega==="Entrega inmediata"?"selected":""}>Entrega inmediata</option><option value="Bajo pedido" ${p.entrega==="Bajo pedido"?"selected":""}>Bajo pedido</option><option value="Entrega en 10 minutos" ${p.entrega==="Entrega en 10 minutos"?"selected":""}>Entrega en 10 minutos</option><option value="Entrega en 30 minutos" ${p.entrega==="Entrega en 30 minutos"?"selected":""}>Entrega en 30 minutos</option><option value="Entrega en 1 hora" ${p.entrega==="Entrega en 1 hora"?"selected":""}>Entrega en 1 hora</option></select><label>Características / beneficios (opcional, separados por coma)</label><textarea data-p="${b}.beneficios" placeholder="Ej.: 4K, 2 dispositivos, sin anuncios">${E(p.beneficios||"")}</textarea><label>Disponibilidad del plan</label><select data-p="${b}.stock"><option value="full" ${stockKey(p)==="full"?"selected":""}>Full Stock</option><option value="low" ${stockKey(p)==="low"?"selected":""}>Últimas unidades</option><option value="soldout" ${stockKey(p)==="soldout"?"selected":""}>Agotado</option></select></div>`}
 
 function calc(c){let n=0,bad="";for(const it of c.items){const p=findP(it.s,it.l);if(!p||!avl(p,c.m)){bad=`“${E(it.s)} · ${E(it.l)}” no está disponible a ${MT[c.m]}.`;continue}n+=prc(p,c.m)}
 const f=n*(1-(c.pct||0)/100),g=c.costo>0?f-c.costo:null;
@@ -141,10 +141,10 @@ a.innerHTML=`<div class="top"><div><h1>Panel · ${E(S.tienda.nombre)}</h1><small
 <div class="bar"><div class="w"><button class="btn rd" data-a="save">Guardar y publicar cambios${dirty?" ●":""}</button></div></div>`}
 
 const cl=o=>JSON.parse(JSON.stringify(o));
-function norm(c,l){const d=cl(DEF);if(!c&&TT!=="novadesk"){d.tienda.nombre=TT;d.tienda.wa="";d.tienda.ig=""}S={...d,...c,tema:{...d.tema,...(c?.tema||{})},tienda:{...d.tienda,...(c?.tienda||{})},desc:{...d.desc,...(c?.desc||{})},cauto:{...d.cauto,...(c?.cauto||{})},logos:{tienda:l?.tienda||"",serv:l?.serv||{}}};S.pagos=(S.pagos||[]).map(x=>({...x,pct:Math.min(100,Math.max(0,+x.pct||0))}));delete S.oferta;S.serv.forEach(s=>{if(!/^#[0-9a-f]{6}$/i.test(s.color||""))s.color=(DEF.serv.find(x=>x.n===s.n)||{}).color||"#ef4444"});S.serv.forEach(s=>s.planes.forEach(p=>{delete p.oferta;p.agotado=!!p.agotado}));if(!Array.isArray(S.camps))S.camps=d.camps;if(!Array.isArray(S.combos))S.combos=[]}
+function norm(c,l){const d=cl(DEF);if(!c&&TT!=="novadesk"){d.tienda.nombre=TT;d.tienda.wa="";d.tienda.ig=""}S={...d,...c,tema:{...d.tema,...(c?.tema||{})},tienda:{...d.tienda,...(c?.tienda||{})},desc:{...d.desc,...(c?.desc||{})},cauto:{...d.cauto,...(c?.cauto||{})},logos:{tienda:l?.tienda||"",serv:l?.serv||{}}};S.pagos=(S.pagos||[]).map(x=>({...x,pct:Math.min(100,Math.max(0,+x.pct||0))}));delete S.oferta;S.serv.forEach(s=>{if(!/^#[0-9a-f]{6}$/i.test(s.color||""))s.color=(DEF.serv.find(x=>x.n===s.n)||{}).color||"#ef4444"});S.serv.forEach(s=>s.planes.forEach(p=>{delete p.oferta;p.stock=p.stock||(p.agotado?"soldout":"full");if(!["full","low","soldout"].includes(p.stock))p.stock="full";p.agotado=p.stock==="soldout"}));if(!Array.isArray(S.camps))S.camps=d.camps;if(!Array.isArray(S.combos))S.combos=[];if(!S.cats.includes("Juegos y Recargas"))S.cats.push("Juegos y Recargas")}
 function limpiar(){S.cats=S.cats.filter(Boolean);
 for(const s of S.serv){if(!s.n?.trim())return"Hay un servicio sin nombre.";if(!s.planes.length)return`“${s.n}” no tiene planes.`;
- for(const p of s.planes){if(!p.label?.trim())return`“${s.n}” tiene un plan sin nombre.`;
+ for(const p of s.planes){if(!p.label?.trim())return`“${s.n}” tiene un plan sin nombre.`;if(!["full","low","soldout"].includes(p.stock||"full"))p.stock="full";p.agotado=p.stock==="soldout";
   if(p.meses){for(const m in p.meses)if(!(p.meses[m]>0))delete p.meses[m];if(!Object.keys(p.meses).length)return`“${s.n} · ${p.label}” necesita al menos un precio.`;
    if(p.oferta){for(const m in p.oferta)if(!(p.oferta[m]>0))delete p.oferta[m];if(!Object.keys(p.oferta).length)delete p.oferta}}
   else{if(!(p.precio>0))return`“${s.n} · ${p.label}” necesita un precio.`;if(!(p.oferta>0))delete p.oferta}}
@@ -179,7 +179,7 @@ function logo(file,key){const r=new FileReader();r.onload=()=>{const im=new Imag
 document.addEventListener("input",e=>{const t=e.target,k=t.dataset.theme;if(k&&S){const v=t.value.trim();if(/^#[0-9a-f]{6}$/i.test(v)){S.tema[k]=v;document.querySelectorAll(`[data-theme="${k}"]`).forEach(x=>{if(x!==t)x.value=v});previewTheme();dirty=1;const b=document.querySelector('[data-a="save"]');if(b)b.textContent="Guardar y publicar cambios ●"}return}});
 document.addEventListener("input",e=>{const t=e.target,p=t.dataset.p;if(!p||!S)return;
 let v=t.type==="checkbox"?t.checked:t.dataset.n?(t.value===""?undefined:+t.value):t.value;if(t.dataset.pct)v=(v||0)/100;setP(p,v);if(p.startsWith("combos."))document.querySelectorAll("[data-calc]").forEach(el=>el.innerHTML=calc(S.combos[el.dataset.calc]))});
-document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.cats!==undefined){S.cats=t.value.split("\n").map(x=>x.trim()).filter(Boolean);render()}
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.cats!==undefined){S.cats=[...new Set([...t.value.split("\n").map(x=>x.trim()).filter(Boolean),"Juegos y Recargas"])];render()}
 else if(d.fx){const[a,i,k]=d.fx.split(","),it=(a==="c"?S.camps:S.combos)[i].items[k];if(d.lv==="s")it.l=undefined;fix(it,a==="c");render()}
 else if(d.logo&&t.files[0])logo(t.files[0],d.logo);else if(t.tagName==="SELECT")render()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="pw"||e.target.id==="em"))document.querySelector('[data-a="login"]').click()});
@@ -194,9 +194,9 @@ case"themeUndo":if(themeSnapshot){S.tema=cl(themeSnapshot);tab="Diseño";dirty=1
 case"themeOG":S.tema=cl(THEME_OG);tab="Diseño";dirty=1;render();toast("Paleta OG restaurada. Guarda para publicar.");return;
 case"tg":OPEN.has(i)?OPEN.delete(i):OPEN.add(i);break;
 case"up":case"dn":{const d=a==="up"?-1:1;mv(S[b.dataset.l],i,d);if(b.dataset.l==="serv")OPEN=new Set([i+d]);break}
-case"addS":S.serv.push({n:"",cat:S.cats[0]||"General",color:"#ef4444",planes:[{label:"Plan",precio:0}]});OPEN=new Set([S.serv.length-1]);break;
+case"addS":S.serv.push({n:"",cat:S.cats[0]||"General",color:"#ef4444",planes:[{label:"Plan",precio:0,stock:"full",agotado:false}]});OPEN=new Set([S.serv.length-1]);break;
 case"delS":if(!confirm(`¿Eliminar “${S.serv[i].n}”?`))return;S.serv.splice(i,1);OPEN=new Set;break;
-case"addP":S.serv[i].planes.push({label:"",precio:0});break;
+case"addP":S.serv[i].planes.push({label:"",precio:0,stock:"full",agotado:false});break;
 case"delP":S.serv[i].planes.splice(j,1);break;
 case"modo":{const p=S.serv[i].planes[j];if(!!p.meses===(b.dataset.md==="1"))return;if(p.meses){p.precio=p.meses[1]??Object.values(p.meses)[0];delete p.meses}else{p.meses={1:p.precio||0};delete p.precio}break}
 case"addG":S.pagos.push({n:""});break;case"delG":S.pagos.splice(i,1);break;
